@@ -80,4 +80,10 @@ health (`setnormalhealth (1)`) and full ammunition. Code: `references/gameplay-p
     positions for bombs and triggers, the last arena closed with invisible walls.
 12. **Test like a player:** full screen 16:9 at the highest refresh rate and quality, sound off; pictures of every place and moment with `god`,
     `notarget`, `noclip`, no weapon; real use key at every trigger; look at every picture yourself.
+13. **First time right:** before planning read `references/lessons-first-time-right.md` and follow its order. Closed houses, foundations, vehicle
+    collision, planting, the cover brain and house garrisons are the base of the map, not repairs after a playtest.
+14. **Budget:** draw indices at most 220,000 before planting, never above 255,000 on purpose.
+15. **The delivered file is the tested file:** light on a copy, `lightcheck.py`, paths baked last, audit and flow test on that exact file. Report
+    any check that was not repeated.
+16. **Every scripted goal has a second choice** and a time limit; scripts that share a spawner take a lock.
 Run all of this without being asked. Details: `references/quality-gates.md` and `references/pitfalls.md`, "Hard rules from playtests".
