@@ -123,6 +123,14 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
     turned by `animscripted` at that tag with the yaw to the target, never with `self.angles` or `self.origin`. A bobbing passenger = two idle anims mixed.
 39. **Vehicle chases:** hidden start, speed set by distance, stock crash order (smoke, losing control, roll, explosion), clear view for the player's shot,
     a save when he boards, headlights at night. Test the real bullet once. Details: `references/lessons-first-time-right.md` 8.
+40. **Doors:** never opened by nearness. Only a German inside kicks one, always outwards, while the player is still 900-1200 u away; he is spawned on the
+    kick node behind the closed door (stock powcamp: 550-1320 u). Fix the list (way in, way back, never) before coding. The men come out and hunt the player.
+    Closed houses hold no actors and no cover nodes.
+41. **Furniture check by script:** free space behind, beside and in front of every door, flood fill to every room, nothing in the middle of a
+    barrack, pillows at the wall, windows glazed or shuttered, nothing floating (barriers have feet).
+42. **Companion and star:** a named companion follows by a goal position renewed every 70 u (allies crash on `setgoalentity (level.player)` without a friendly
+    chain), `playPainAnim = false`, `animplaybackrate = 1.2`, pacifist while far behind. Only one star shows on the compass: side goal first.
+    Never take a position from a brush trigger (0,0,0). Cell doors stay `notsolid ()`. Details: `references/lessons-first-time-right.md` 9.
 
 ## Test routine (in this order, about 3 minutes of checks plus the game runs)
 1. Generator checks: footprints, furniture against spawn points, vehicle routes. 2. `map_lint.py`, `gsccheck.py`, `coplanar_check.py`.
