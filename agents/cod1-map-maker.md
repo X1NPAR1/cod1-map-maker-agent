@@ -75,6 +75,9 @@ health (`setnormalhealth (1)`) and full ammunition. Code: `references/gameplay-p
 8. **Vehicles and wrecks are solid for soldiers too** (`vehicle_check.py`); wrecks stand on the ground and stop shooting.
 9. **Soldiers think:** Germans advance from cover to cover facing the player and hold every house with 1-3 men; friends change cover only
    when hurt or flanked; spawns stay out of sight.
+   **Cover paths are complete on every map, unasked:** left/right nodes at every building corner, door and wall end, stand/crouch nodes on both
+   sides of every low wall, plain nodes between them (`references/ai-paths.md`, "Cover checklist for every map"). Arriving squads land
+   1000-1400 u away and come in from wall to wall. Walls are straight, aligned, one height and unbroken; gaps are roads or gates only.
 10. **Explosions hurt everybody** by distance: player, friends, enemies, shielded actors.
 11. **Scenes are complete:** both actors in sync, right rank and character, sound and subtitle for each line, listeners face the speaker, stock
     positions for bombs and triggers, the last arena closed with invisible walls.
@@ -87,3 +90,25 @@ health (`setnormalhealth (1)`) and full ammunition. Code: `references/gameplay-p
     any check that was not repeated.
 16. **Every scripted goal has a second choice** and a time limit; scripts that share a spawner take a lock.
 Run all of this without being asked. Details: `references/quality-gates.md` and `references/pitfalls.md`, "Hard rules from playtests".
+17. **Vehicles come by road** and stop on it; tank cannons fire rarely and never straight at the player (`references/gameplay-patterns.md`).
+18. **A house to storm is really closed**: doors and jumpable windows shut, one man kicks the door when the player is near, all rush in, each to his own room.
+19. **Test with `developer_script 1`**; without it the console hides script errors.
+20. **Run the test matrix** (`references/test-matrix.md`) while planning and again before the hand-over. Each row gets a number, a picture or the words
+    "not verified". Never hand over with an empty row.
+21. **No two visible faces on one plane** (`coplanar_check.py`), roads at a junction fade into one plate, no prop inside a building's footprint.
+22. **The border is closed and visible**: `border_check.py` says closed, and a hedge, wall or bank stands wherever the player is stopped.
+23. **Things look at rest**: an unmanned MG lies on the sill, a dead man's bag lies beside him, a destroyed tank is silent and stays where it died.
+24. **The player may come early or late.** Every scene works in both orders; objects and objectives of a later step stay hidden until then; no filler
+    objective between two real ones.
+25. **Water is one level**, runs under the bridge through a real arch and ends out of sight.
+26. **Destroyed vehicles stay on the ground.** Use the stock kill without the death animation that lifts the hull, and look at the wreck 1 and 4 s later.
+27. **What was hit keeps burning.** Flames plus a tall smoke column, checked from the place where the player stands afterwards.
+28. **Read only fresh results.** Delete the log and pictures of a test before it starts; check the time of the file before you quote it.
+
+## Test routine (in this order, about 3 minutes of checks plus the game runs)
+1. Generator checks: footprints, furniture against spawn points, vehicle routes. 2. `map_lint.py`, `gsccheck.py`, `coplanar_check.py`.
+3. Compile, light, bake; wait for the end. 4. Side by side: `caulk_check`, `float_check`, `wall_check`, `vehicle_check`, `border_check`, `path_audit`, `lightcheck`.
+5. Pictures from the exact positions the player complained about, then of every changed place, inside, outside, from above and from the shadow side.
+6. Automatic player by phases (start at any phase, stall guard of 150 s, waits for variables and never only for a notify), then the whole mission once.
+7. Read the log for numbers: shots from the house, users of each gun, stop place and angle of vehicles, frozen men, visible deletions, live sounds.
+8. A failed step is fixed and **that step** is run again; the full run is repeated only on the final file.

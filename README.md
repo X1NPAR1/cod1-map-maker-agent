@@ -18,6 +18,7 @@ A Claude Code subagent that **builds, scripts and tests Call of Duty 1 single-pl
 | **Compile** | q3map, vis, flare, path bake | No leak, lightmap present, no unreachable nodes |
 | **Script** | Mission on the stock modules: flak crews, truck ride, tanks, waves, speech | 0 unknown functions, 0 unknown sounds |
 | **Look** | Renders the map, then tours it in the game | No gaps, floating props or dark rooms |
+| **Test matrix** | Goes through every known playtest complaint: geometry, weapons, vehicles, soldiers, mission text | Each row has a number, a picture or "not verified" |
 | **Flow test** | An automatic player plays the mission | Last line reached |
 | **Playtest** | You play; every item on your list gets fixed | Your approval |
 
