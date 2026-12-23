@@ -117,6 +117,12 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 34. **A final barrage has an exact number of shells**, starts when the player reaches the house, spares friends and player, and the attack goes on under it.
 35. **Test only what changed**: jump to that scene, stop when its picture is taken. No full run after each fix; the player reports the rest.
 36. **Only nodes or entities changed?** `q3map -onlyents`, `scripts/light_carry.py`, bake. The light stays (`references/compile-pipeline.md`).
+37. **Silent limits:** 2048 nodes including covers and scripted ones (above it no paths are saved, search the log for `PATH_MAX_NODES`), 19,456 u terrain per
+    axis, an empty lightmap lump after a recompile (everything full bright). Check all three after each full build.
+38. **Actors in scenes** spawn at the place where the animation starts, are linked once to a seat tag, and are
+    turned by `animscripted` at that tag with the yaw to the target, never with `self.angles` or `self.origin`. A bobbing passenger = two idle anims mixed.
+39. **Vehicle chases:** hidden start, speed set by distance, stock crash order (smoke, losing control, roll, explosion), clear view for the player's shot,
+    a save when he boards, headlights at night. Test the real bullet once. Details: `references/lessons-first-time-right.md` 8.
 
 ## Test routine (in this order, about 3 minutes of checks plus the game runs)
 1. Generator checks: footprints, furniture against spawn points, vehicle routes. 2. `map_lint.py`, `gsccheck.py`, `coplanar_check.py`.
