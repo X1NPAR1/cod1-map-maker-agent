@@ -101,8 +101,8 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 24. **The player may come early or late.** Every scene works in both orders; objects and objectives of a later step stay hidden until then; no filler
     objective between two real ones.
 25. **Water is one level**, runs under the bridge through a real arch and ends out of sight.
-26. **Destroyed vehicles die exactly as in the stock game.** Use only the stock death (`init_noattack` already sets it up), no extra fire, model or second
-    `kill`. Never move a solid brush into a vehicle: the engine lifts it. Log how far the wreck moved (must be 0) and look at it 1 and 4 s later.
+26. **Destroyed vehicles die exactly as in the stock game.** Use the stock death (`init_noattack` already sets it up), no own model, no second `kill`.
+    **It must be seen to explode**: the stock effect hides inside the hull, so add fireballs, low fire and dark smoke above it. Never move a solid brush into a vehicle: the engine lifts it. Log how far the wreck moved (must be 0) and look at it 1 and 4 s later.
 27. **A building that was hit keeps burning.** Flames plus a tall smoke column, checked from the place where the player stands afterwards.
 28. **Read only fresh results.** Delete the log and pictures of a test before it starts; check the time of the file before you quote it.
 29. **Stock first.** For each effect, death, door or vehicle scene read the stock function to the end and use it unchanged; add your own part only when the
@@ -111,6 +111,10 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 31. **Lists of soldiers go stale.** After each `wait` read `getaiarray ()` again or test `isalive`.
 32. **Write each lesson down at once**: symptom, real cause, fix and test go into `references/pitfalls.md` and `references/test-matrix.md` in the same round.
     Correct a lesson that turns out wrong.
+33. **A defended house looks defended:** a guard with a real cover node at every door that was kicked in (the second one only after the door is broken),
+    men at the windows, every MG manned, dead guards replaced. Men run home with `pathenemyfightdist 0`.
+34. **A final barrage has an exact number of shells**, starts when the player reaches the house, spares friends and player, and the attack goes on under it.
+35. **Only nodes or entities changed?** `q3map -onlyents`, `scripts/light_carry.py`, bake. The light stays (`references/compile-pipeline.md`).
 
 ## Test routine (in this order, about 3 minutes of checks plus the game runs)
 1. Generator checks: footprints, furniture against spawn points, vehicle routes. 2. `map_lint.py`, `gsccheck.py`, `coplanar_check.py`.
