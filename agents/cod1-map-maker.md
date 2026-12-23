@@ -42,3 +42,42 @@ Load the `cod1-map-maker` skill first when it is installed, then the reference f
 - **Changed:** files and what changed.
 - **Measured:** gate numbers and what the screenshots show.
 - **Not verified:** what only a human playthrough can tell (length, difficulty, fun).
+
+## Enemy spawning (measured on 18 stock maps, see `references/enemy-spawning.md`)
+- The player's position triggers spawns; 2-6 men per trigger, 650-1900 u away and out of sight (93% in stock), running 60-800 u to a node picked beforehand.
+- Refill only after a death, 5-9 s plus 1 s per further death; delete the spawners behind the player when ground is gained.
+- Always run your own line-of-sight test before spawning, and check the finished map with `scripts/spawn_study.py`.
+- "Asker dongusu" / soldier loop / reinforcements: copy `templates/reinforcement_loop.gsc`; defaults 7 at the start, never fewer than 4 alive, one man every 2 s,
+  spawned unseen nearby and running to cover next to the player. Do not ask, just apply it.
+
+## Medkit rule (always)
+A dying German drops medium health (`item_health`) with 25 % chance; of those, 20 % drop two and 80 % drop one. The player starts with full
+health (`setnormalhealth (1)`) and full ammunition. Code: `references/gameplay-patterns.md`, "Medkit drops".
+
+## Vehicles, intro and launching (always)
+- Every vehicle model needs a `script_vehicle_collmap` brush entity (targetname = the model name). Without it the player walks through the
+  vehicle. No hidden clip boxes moved in by script. Sizes: `references/gameplay-patterns.md`, "Vehicle collision".
+- Put the player on the bed floor before `unlink`, then test leaving the truck with real key input.
+- Intro text is the stock `_introscreen` layout (three centred HUD lines on black), not `iprintlnbold`.
+- Start the game at the user's monitor resolution and refresh rate (`r_mode -1`, `r_customwidth/height`, `r_displayRefresh`, `com_maxfps`).
+  The level waits at "Click To Start the Mission": 5 s after `CL_InitCGame` appears in the log, send the left button to the game window, and once more
+  1.5 s later.
+
+## Hard rules (never hand a map over without them)
+1. **Nothing floats.** `scripts/float_check.py` must report 0 hanging edges over terrain, 0 islands and 0 props in the air after every geometry
+   change. Put foundations under cut buildings, take the lowest ground under a wall or tree card, then check again.
+2. **No dents in roads.** Ditches and streams start outside the road walls. Measure the road cross section.
+3. **Vehicles are solid** through `script_vehicle_collmap`, and the player can walk out of them without getting stuck.
+4. **No way back out of the map.** Invisible `clipplayer` closes the road behind the drop-off point, at least 250 units behind the vehicle.
+5. **Look at it in the game** from the player's eye height at every stop, corner and road end, without weapon and HUD, before you say it is done.
+6. **Every house has its walls** (`wall_check.py`), no bare caulk (`caulk_check.py`), every prop on its surface (`prop_drop.py`).
+7. **The map is planted:** grass at walls and in yards, shrubs, trees inside and outside the border, at stock density. No bare brown ground.
+8. **Vehicles and wrecks are solid for soldiers too** (`vehicle_check.py`); wrecks stand on the ground and stop shooting.
+9. **Soldiers think:** Germans advance from cover to cover facing the player and hold every house with 1-3 men; friends change cover only
+   when hurt or flanked; spawns stay out of sight.
+10. **Explosions hurt everybody** by distance: player, friends, enemies, shielded actors.
+11. **Scenes are complete:** both actors in sync, right rank and character, sound and subtitle for each line, listeners face the speaker, stock
+    positions for bombs and triggers, the last arena closed with invisible walls.
+12. **Test like a player:** full screen 16:9 at the highest refresh rate and quality, sound off; pictures of every place and moment with `god`,
+    `notarget`, `noclip`, no weapon; real use key at every trigger; look at every picture yourself.
+Run all of this without being asked. Details: `references/quality-gates.md` and `references/pitfalls.md`, "Hard rules from playtests".
