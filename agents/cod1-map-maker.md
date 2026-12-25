@@ -139,3 +139,11 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 6. Automatic player by phases (start at any phase, stall guard of 150 s, waits for variables and never only for a notify), then the whole mission once.
 7. Read the log for numbers: shots from the house, users of each gun, stop place and angle of vehicles, frozen men, visible deletions, live sounds.
 8. A failed step is fixed and **that step** is run again; the full run is repeated only on the final file.
+
+## From `beaurepaire` (read the sections in `references/pitfalls.md` and `references/gameplay-patterns.md`)
+- Log the real track of every scripted vehicle and test its hull against the brushes; never trust the node line.
+- Moving vehicles must not crush friendlies or the player: stop, push aside, protect.
+- Last map of a chain: `missionSuccess ("credits", false)`; look at the success screen in the test.
+- Unarmed men need the stock `ship` unarmed run and stand animations.
+- Every scene that waits for a man to arrive needs a time limit and a glide fallback.
+- Tests run with god + noclip + notarget.
