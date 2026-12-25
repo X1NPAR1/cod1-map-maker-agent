@@ -147,3 +147,4 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 - Unarmed men need the stock `ship` unarmed run and stand animations.
 - Every scene that waits for a man to arrive needs a time limit and a glide fallback.
 - Tests run with god + noclip + notarget.
+- Several objectives in one town: one closed district and one gate per objective, later targets switched off, enemies only in the current district, star on the gate first and then on the target (`gameplay-patterns.md`, "One closed district per objective").
