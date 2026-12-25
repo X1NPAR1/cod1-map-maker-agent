@@ -151,3 +151,6 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 - Roads cross a gate at 90 degrees through its middle, the drawn strip is narrower than the opening, bends have several points; check the strip against walls, piers, houses and props in code, then look at top views of the whole road.
 - After every q3map run `terrain_uv_fix.py map.bsp --fix` before flare; caulk foundations whose top edge shows above the soil get a real material (bright slit at the wall foot otherwise).
 - A bake that was refused leaves a map without paths: the script must retry, and no scene test counts before the bake line is seen.
+- Truck-bed riders: linked, pacifist, scripted poses only; pick-up truck goes straight in, parks, loops out on one path (`gameplay-patterns.md`, "Correction round of `beaurepaire`").
+- Sentries wake only when seen, close or hit; follow-mates switch to fixed covers in a defence; nobody stays behind in a building; triggers and hostages wait for their own objective.
+- Re-check spawn points, forest routes and the opening view after any road change: random trees move.
