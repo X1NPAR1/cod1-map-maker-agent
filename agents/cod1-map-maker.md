@@ -148,3 +148,6 @@ Run all of this without being asked. Details: `references/quality-gates.md` and 
 - Every scene that waits for a man to arrive needs a time limit and a glide fallback.
 - Tests run with god + noclip + notarget.
 - Several objectives in one town: one closed district and one gate per objective, later targets switched off, enemies only in the current district, star on the gate first and then on the target (`gameplay-patterns.md`, "One closed district per objective").
+- Roads cross a gate at 90 degrees through its middle, the drawn strip is narrower than the opening, bends have several points; check the strip against walls, piers, houses and props in code, then look at top views of the whole road.
+- After every q3map run `terrain_uv_fix.py map.bsp --fix` before flare; caulk foundations whose top edge shows above the soil get a real material (bright slit at the wall foot otherwise).
+- A bake that was refused leaves a map without paths: the script must retry, and no scene test counts before the bake line is seen.
